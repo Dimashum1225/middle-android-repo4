@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.yandex.practicum.webMockServer", appContext.packageName)
+        assertEquals("com.yandex.practicum.middle_homework_4", appContext.packageName)
     }
 }

@@ -1,6 +1,5 @@
 package com.yandex.practicum.middle_homework_4.data.news_service
 
-import android.app.Application
 import android.content.ContentValues.TAG
 import android.content.Context
 import android.util.Log
@@ -15,7 +14,7 @@ class NewsServiceImpl(
     fileName: String
 ) : NewsService {
     private var source: List<News>? = null
-    private val maxItem = 10
+    private val maxItem = PAGE_SIZE
     private val size: Int
         get() = source?.size ?: 0
 
@@ -24,13 +23,13 @@ class NewsServiceImpl(
     }
 
     override fun fetchData(page: Int): NewsResponse {
-        var end = page * maxItem + 1
-        val start = end - maxItem - 1
+        require(page > 0) { "Номер страницы должен быть положительным" }
+        val start = (page.toLong() - 1) * maxItem
         if (start >= size) return NewsResponse(nextPage = null, news = emptyList())
-        if (end > size) end = size - 1
-        val responseList = source?.subList(start, end) ?: emptyList()
+        val end = (start + maxItem).coerceAtMost(size.toLong()).toInt()
+        val responseList = source?.subList(start.toInt(), end) ?: emptyList()
         Log.i(TAG, "NewsService loading data : page = $page | data $responseList")
-        return NewsResponse(nextPage = page + 1, news = responseList)
+        return NewsResponse(nextPage = if (end < size) page + 1 else null, news = responseList)
     }
 
     private fun loadAssetsFromFile(context: Context, fileName: String) {
@@ -42,5 +41,9 @@ class NewsServiceImpl(
         val json = String(buffer, charset = UTF_8)
         val gson = Gson()
         source = gson.fromJson(json, Array<News>::class.java).toList()
+    }
+
+    companion object {
+        const val PAGE_SIZE = 11
     }
 }
