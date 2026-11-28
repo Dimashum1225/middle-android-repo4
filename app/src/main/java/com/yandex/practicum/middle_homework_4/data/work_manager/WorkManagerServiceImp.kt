@@ -46,10 +46,10 @@ class WorkManagerServiceImp(
 
     private fun createRequest(repeat: Long, delayed: Long): PeriodicWorkRequest {
         val networkConstraints = createConstraints()
-        // Допишите реализацию метода и верните WorkRequest на периодическую задачу для RefreshWorker
-        // Интервал запуска задачи (в минутах)  = repeat.
-        // Отсрочка запуска задачи в (секундах) = delayed.
-        // Не забудьте в билдере указать constraints.
+        return PeriodicWorkRequestBuilder<RefreshWorker>(repeat, TimeUnit.MINUTES)
+            .setInitialDelay(delayed, TimeUnit.SECONDS)
+            .setConstraints(networkConstraints)
+            .build()
     }
 
     override fun launchRefreshWork() {
