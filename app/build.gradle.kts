@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.androidx.data.store)
     implementation(libs.androidx.navigation.compose)
     testImplementation(libs.junit)
+    androidTestImplementation("androidx.work:work-testing:2.10.0")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

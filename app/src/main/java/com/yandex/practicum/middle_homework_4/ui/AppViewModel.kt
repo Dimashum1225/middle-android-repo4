@@ -8,6 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.cachedIn
+import com.yandex.practicum.middle_homework_4.data.news_service.NewsServiceImpl
 import com.yandex.practicum.middle_homework_4.data.NewsRemoteMediator
 import com.yandex.practicum.middle_homework_4.data.setting_repository.SettingContainer
 import com.yandex.practicum.middle_homework_4.data.database.NewsDatabase
@@ -70,7 +71,7 @@ class AppViewModel(
     }
 
     companion object {
-        const val PAGE_SIZE = 20
+        const val PAGE_SIZE = NewsServiceImpl.PAGE_SIZE
         const val PREFETCH_DISTANCE = 20
     }
 }

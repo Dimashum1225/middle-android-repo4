@@ -61,7 +61,7 @@ class NewsRemoteMediator(
             val apiResponse = newsService.fetchData(page = page)
 
             val news = apiResponse.news
-            val endOfPaginationReached = news.isEmpty()
+            val endOfPaginationReached = apiResponse.nextPage == null
 
             newsDatabase.withTransaction {
                 if (loadType == LoadType.REFRESH) {
@@ -69,7 +69,7 @@ class NewsRemoteMediator(
                     newsDatabase.getNewsDao().clearAllNews()
                 }
                 val prevKey = if (page > 1) page - 1 else null
-                val nextKey = if (endOfPaginationReached) null else page + 1
+                val nextKey = apiResponse.nextPage
                 val remoteKeys = news.map {
                     RemoteKeys(
                         newsID = it.id,
